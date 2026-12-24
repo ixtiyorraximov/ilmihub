@@ -72,6 +72,8 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 th{color:var(--muted);font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .box{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.thumb{margin:-18px -18px 6px;overflow:hidden;border-radius:14px 14px 0 0}
+.thumb svg{display:block;width:100%;height:auto}
 .admin-form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .admin-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
 .admin-form input,.admin-form select,.admin-form textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
@@ -384,7 +386,7 @@ const SEED = {
     {id:'s3',cat:'c4',title:{uz:'Interaktiv xarita',ru:'Интерактивная карта',en:'Interactive map'},desc:{uz:'Veb-xarita, mavzuli qatlamlar va ma’lumotlar bilan ishlash.',ru:'Веб-карта с тематическими слоями и данными.',en:'Web map with thematic layers and data.'},price:400000,ptype:'starting',days:'5-10',active:true},
     {id:'s4',cat:'c3',title:{uz:'Dars ishlanmasi',ru:'План урока',en:'Lesson plan'},desc:{uz:'Zamonaviy dars ssenariysi va texnologik xarita.',ru:'Современный сценарий урока и технологическая карта.',en:'Modern lesson scenario and technology map.'},price:80000,ptype:'fixed',days:'1-3',active:true},
     {id:'s5',cat:'c6',title:{uz:'Ta’limiy veb-sayt',ru:'Образовательный сайт',en:'Educational website'},desc:{uz:'Fan yoki ta’lim loyihasi uchun responsive veb-sayt.',ru:'Адаптивный сайт для учебного проекта.',en:'Responsive website for a subject or education project.'},price:900000,ptype:'starting',days:'10-20',active:true},
-    {id:'s6',cat:'c7',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun bilim nazorati ilovasi, offline ishlaydi.',ru:'Android-приложение для тестирования, работает офлайн.',en:'Android quiz app that works offline.'},price:1500000,ptype:'starting',days:'14-30',active:true},
+    {id:'s6',cat:'c7',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun bilim nazorati ilovasi, internet orqali onlayn ishlaydi.',ru:'Android-приложение для тестирования, работает онлайн.',en:'Android quiz app that works online.'},price:1500000,ptype:'starting',days:'14-30',active:true},
     {id:'s7',cat:'c8',title:{uz:'Statistik tahlil',ru:'Статистический анализ',en:'Statistical analysis'},desc:{uz:'So‘rovnoma natijalarini SPSS, Excel yoki Python bilan tahlil qilish.',ru:'Анализ опросов в SPSS, Excel или Python.',en:'Survey analysis with SPSS, Excel or Python.'},price:200000,ptype:'starting',days:'3-7',active:true},
     {id:'s8',cat:'c5',title:{uz:'Ta’lim animatsiyasi',ru:'Образовательная анимация',en:'Educational animation'},desc:{uz:'Jarayonlarni tushuntiruvchi qisqa 2D animatsiya.',ru:'Короткая 2D-анимация, объясняющая процессы.',en:'Short 2D animation explaining processes.'},price:350000,ptype:'starting',days:'5-10',active:true}
   ],
@@ -392,12 +394,12 @@ const SEED = {
   products:[
     {id:'p1',title:{uz:'Ilmiy taqdimot shabloni (PPTX)',ru:'Шаблон научной презентации (PPTX)',en:'Scientific presentation template (PPTX)'},desc:{uz:'Himoya va konferensiyalar uchun tayyor slayd shablonlari to‘plami.',ru:'Готовый набор слайдов для защит и конференций.',en:'Ready-made slide set for defenses and conferences.'},price:120000,format:'PPTX',active:true},
     {id:'p2',title:{uz:'Geografik test bazasi (HTML)',ru:'База тестов по географии (HTML)',en:'Geography test bank (HTML)'},desc:{uz:'Maktab va universitet uchun tayyor interaktiv testlar.',ru:'Интерактивные тесты для школ и вузов.',en:'Interactive tests for schools and universities.'},price:90000,format:'HTML',active:true},
-    {id:'p3',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun offline ishlaydigan bilim nazorati ilovasi.',ru:'Офлайн-приложение для тестов на Android.',en:'Offline Android quiz app.'},price:500000,format:'APK',active:true}
+    {id:'p3',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun onlayn ishlaydigan bilim nazorati ilovasi.',ru:'Онлайн-приложение для тестов на Android.',en:'Online Android quiz app.'},price:500000,format:'APK',active:true}
   ],
   portfolio:[
     {id:'f1',cat:'c2',title:{uz:'Himoya taqdimoti (30 slayd)',ru:'Презентация защиты (30 слайдов)',en:'Defense presentation (30 slides)'},desc:{uz:'Magistrlik himoyasi uchun dizayn va tuzilma.',ru:'Дизайн и структура для защиты магистерской.',en:'Design and structure for a master’s defense.'},link:''},
     {id:'f2',cat:'c4',title:{uz:'Viloyat iqlim xaritasi',ru:'Карта климата области',en:'Regional climate map'},desc:{uz:'Mavzuli xarita va ma’lumotlar qatlamlari.',ru:'Тематическая карта со слоями данных.',en:'Thematic map with data layers.'},link:''},
-    {id:'f3',cat:'c7',title:{uz:'Elektron darslik ilovasi',ru:'Приложение электронного учебника',en:'E-textbook app'},desc:{uz:'Offline ishlaydigan mobil darslik.',ru:'Офлайн мобильный учебник.',en:'Offline mobile textbook.'},link:''}
+    {id:'f3',cat:'c7',title:{uz:'Elektron darslik ilovasi',ru:'Приложение электронного учебника',en:'E-textbook app'},desc:{uz:'Onlayn ishlaydigan mobil darslik.',ru:'Онлайн мобильный учебник.',en:'Online mobile textbook.'},link:''}
   ],
   freelancers:[
     {id:'m1',name:'Namuna mutaxassis 1',field:{uz:'Ilmiy-metodik maslahat',ru:'Научно-методическая консультация',en:'Research & methodology advice'},bio:{uz:'Tadqiqot metodologiyasi va ilmiy tahrir bo‘yicha tajriba.',ru:'Опыт в методологии исследований и научном редактировании.',en:'Experience in research methodology and scientific editing.'},rating:4.9,done:42,active:true},
@@ -405,6 +407,22 @@ const SEED = {
     {id:'m3',name:'Namuna mutaxassis 3',field:{uz:'Taqdimot dizayni',ru:'Дизайн презентаций',en:'Presentation design'},bio:{uz:'Ilmiy taqdimot va infografika dizayni.',ru:'Дизайн научных презентаций и инфографики.',en:'Scientific presentations and infographics.'},rating:4.7,done:58,active:true}
   ]
 };
+
+/* Har bir xizmat turi uchun mos SVG rasm (tabiat uslubida) */
+function art(bg, inner){
+  return `<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="300" height="160" fill="${bg}"/><circle cx="252" cy="36" r="20" fill="#ffe27a"/><path d="M0 128Q75 90 150 122T300 116V160H0Z" fill="#8bc34a"/><path d="M0 146Q90 116 180 142T300 136V160H0Z" fill="#2f8f5b"/><g transform="translate(150 78)">${inner}</g></svg>`;
+}
+const ART = {
+  s1: art('#dff1e0', `<rect x="-50" y="-36" width="100" height="62" rx="6" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><rect x="-34" y="0" width="14" height="16" fill="#2f8f5b"/><rect x="-14" y="-10" width="14" height="26" fill="#8bc34a"/><rect x="6" y="-4" width="14" height="20" fill="#2f8f5b"/><rect x="-14" y="30" width="28" height="5" rx="2" fill="#1d3a2a"/>`),
+  s2: art('#e8f4d9', `<rect x="-38" y="-44" width="76" height="88" rx="6" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><rect x="-26" y="-30" width="52" height="6" rx="3" fill="#8bc34a"/><rect x="-26" y="-14" width="52" height="4" rx="2" fill="#b7d8a8"/><rect x="-26" y="-4" width="52" height="4" rx="2" fill="#b7d8a8"/><rect x="-26" y="6" width="34" height="4" rx="2" fill="#b7d8a8"/><rect x="-26" y="20" width="52" height="14" rx="3" fill="#ffe27a"/>`),
+  s3: art('#d7efe6', `<path d="M-50 -30 L-18 -40 L18 -28 L50 -40 L50 30 L18 40 L-18 28 L-50 40Z" fill="#fff" stroke="#2f8f5b" stroke-width="3" stroke-linejoin="round"/><path d="M-18 -40 L-18 28 M18 -28 L18 40" stroke="#8bc34a" stroke-width="2"/><circle cx="6" cy="-6" r="7" fill="#e5533d"/><path d="M6 1 L6 12" stroke="#e5533d" stroke-width="3"/>`),
+  s4: art('#fdf3d6', `<path d="M-50 -22 Q-26 -32 0 -20 Q26 -32 50 -22 L50 34 Q26 24 0 36 Q-26 24 -50 34Z" fill="#fff" stroke="#2f8f5b" stroke-width="3" stroke-linejoin="round"/><path d="M0 -20 L0 36" stroke="#8bc34a" stroke-width="3"/>`),
+  s5: art('#e2efe0', `<rect x="-52" y="-38" width="104" height="76" rx="8" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><rect x="-52" y="-38" width="104" height="14" rx="8" fill="#2f8f5b"/><circle cx="-44" cy="-31" r="3" fill="#fff"/><circle cx="-36" cy="-31" r="3" fill="#ffe27a"/><path d="M-20 14 Q0 -8 22 6 Q34 -14 42 -2" fill="none" stroke="#8bc34a" stroke-width="5" stroke-linecap="round"/>`),
+  s6: art('#e6f2ee', `<rect x="-26" y="-46" width="52" height="92" rx="10" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><rect x="-18" y="-34" width="36" height="60" rx="4" fill="#e8f4d9"/><path d="M-10 -4 L-2 6 L12 -12" fill="none" stroke="#2f8f5b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="36" r="3" fill="#2f8f5b"/>`),
+  s7: art('#eef6d8', `<circle cx="-16" cy="0" r="34" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><path d="M-16 0 L-16 -34 A34 34 0 0 1 18 0 Z" fill="#8bc34a"/><path d="M-16 0 L18 0 A34 34 0 0 1 -16 34 Z" fill="#ffe27a"/><rect x="34" y="-6" width="12" height="28" fill="#2f8f5b"/><rect x="50" y="-20" width="12" height="42" fill="#8bc34a"/>`),
+  s8: art('#e4f1e6', `<rect x="-56" y="-34" width="112" height="68" rx="8" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><circle cx="0" cy="0" r="20" fill="#2f8f5b"/><path d="M-6 -10 L12 0 L-6 10Z" fill="#fff"/><rect x="-50" y="-28" width="6" height="6" fill="#8bc34a"/><rect x="-50" y="22" width="6" height="6" fill="#8bc34a"/><rect x="44" y="-28" width="6" height="6" fill="#8bc34a"/><rect x="44" y="22" width="6" height="6" fill="#8bc34a"/>`)
+};
+SEED.services.forEach(s => { if (ART[s.id]) s.img = ART[s.id]; });
 
 let data = load();
 let lang = 'uz';
@@ -416,6 +434,8 @@ function load(){
   try { const r = localStorage.getItem(KEY); if (r) d = JSON.parse(r); } catch(e) {}
   if (!d) return JSON.parse(JSON.stringify(SEED));
   ['products','portfolio','freelancers'].forEach(k => { if (!d[k]) d[k] = JSON.parse(JSON.stringify(SEED[k])); });
+  (d.services || []).forEach(s => { if (!s.img && ART[s.id]) s.img = ART[s.id]; });
+  if (d.settings && d.settings.phone) d.settings.phone = d.settings.phone.split('+998 90 278 50 95').join('+998 92 182 50 85');
   return d;
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} }
@@ -461,6 +481,7 @@ function renderServices(){
     (!q || L(s.title).toLowerCase().includes(q) || L(s.desc).toLowerCase().includes(q)));
   $('svcGrid').innerHTML = list.length ? list.map(s => `
     <div class="card">
+      ${s.img ? `<div class="thumb">${s.img}</div>` : ''}
       <span class="cat">${esc(catName(s.cat))}</span>
       <h3>${esc(L(s.title))}</h3>
       <p>${esc(L(s.desc))}</p>
