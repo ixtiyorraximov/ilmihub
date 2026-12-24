@@ -328,6 +328,9 @@ th{color:var(--muted);font-weight:600}
 /* ====== SOZLAMA: admin paroli. Almashtirishni unutmang! ====== */
 const ADMIN_PASS = 'ilmihub2026';
 const KEY = 'ilmihub_v1';
+/* Telegram botga buyurtma yuboradigan Google Apps Script URL (bot/README.md ga qarang).
+   Bo‘sh qoldirilsa, buyurtma faqat brauzerda saqlanadi. */
+const ORDER_ENDPOINT = '';
 const STATUSES = ['draft','submitted','reviewing','quoted','awaiting_payment','paid','in_progress','review','revision','completed','cancelled','disputed'];
 
 const T = {
@@ -529,6 +532,15 @@ $('fl_save').onclick = () => {
   save(); renderAll();
 };
 
+function notifyTelegram(order){
+  if (!ORDER_ENDPOINT) return;
+  const svc = data.services.find(s => s.id === order.service);
+  const payload = {...order, service: svc ? L(svc.title) : order.service};
+  // no-cors: Apps Script javob headerini bermaydi, lekin so‘rov yuboriladi
+  fetch(ORDER_ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(payload)})
+    .catch(() => {});
+}
+
 function renderOrderSelect(){
   const cur = $('o_service').value;
   $('o_service').innerHTML = data.services.filter(s => s.active)
@@ -544,13 +556,15 @@ $('orderForm').addEventListener('submit', e => {
   const msg = $('orderMsg');
   if (!name || !phone) { msg.className = 'msg err'; msg.textContent = t('err_req'); return; }
   const num = 'IH-' + Date.now().toString(36).toUpperCase().slice(-6);
-  data.orders.unshift({
+  const order = {
     id: uid(), num, service: val('o_service'), topic: val('o_topic').trim(),
     size: val('o_size'), deadline: val('o_deadline'), name, phone,
     email: val('o_email').trim(), note: val('o_note').trim(),
     status: 'submitted', date: new Date().toISOString()
-  });
+  };
+  data.orders.unshift(order);
   save();
+  notifyTelegram(order);
   msg.className = 'msg ok';
   msg.textContent = t('ok_order') + ' ' + num;
   e.target.reset();
