@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ixtiyorraximov.github.io/ilmihub/sitemap.xml
