@@ -98,7 +98,7 @@ th{color:var(--muted);font-weight:600}
     <a href="#freelancers" data-i18n="nav_fl">Mutaxassislar</a>
     <a href="#contact" data-i18n="nav_contact">Aloqa</a>
     <a href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">Telegram</a>
-    <a href="tel:+998902785095">+998 90 278 50 95</a>
+    <a href="tel:+998921825085">+998 92 182 50 85</a>
   </nav>
   <select id="langSel" aria-label="Til">
     <option value="uz">O‘zbekcha</option>
@@ -129,11 +129,11 @@ th{color:var(--muted);font-weight:600}
 
 <section id="order" class="wrap" style="padding-top:0">
   <h2 data-i18n="order_t">Buyurtma berish</h2>
-  <p class="sub">Texnik topshiriqni qisqacha yozing — menejerimiz narx va muddatni kelishib oladi.<br>Savollar uchun Telegram: <a href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">@Raximov1xtiyor</a>, <a href="https://t.me/Konkastudor1" target="_blank" rel="noopener">@Konkastudor1</a> · Tel: +998 90 278 50 95, +998 93 912 66 11</p>
+  <p class="sub">Texnik topshiriqni qisqacha yozing — menejerimiz narx va muddatni kelishib oladi.<br>Savollar uchun Telegram: <a href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">@Raximov1xtiyor</a>, <a href="https://t.me/Konkastudor1" target="_blank" rel="noopener">@Konkastudor1</a> · Tel: +998 92 182 50 85, +998 93 912 66 11</p>
   <div class="row" style="margin-bottom:16px">
     <a class="btn" href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">Telegram: @Raximov1xtiyor</a>
     <a class="btn" href="https://t.me/Konkastudor1" target="_blank" rel="noopener">Telegram: @Konkastudor1</a>
-    <a class="btn ghost" href="tel:+998902785095">📞 +998 90 278 50 95</a>
+    <a class="btn ghost" href="tel:+998921825085">📞 +998 92 182 50 85</a>
     <a class="btn ghost" href="tel:+998939126611">📞 +998 93 912 66 11</a>
   </div>
   <form id="orderForm" class="form">
@@ -365,7 +365,7 @@ const T = {
 };
 
 const SEED = {
-  settings:{name:'ILMIY HUB',phone:'+998 90 278 50 95 · +998 93 912 66 11',email:'info@ilmihub.uz'},
+  settings:{name:'ILMIY HUB',phone:'+998 92 182 50 85 · +998 93 912 66 11',email:'info@ilmihub.uz'},
   categories:[
     {id:'c1',name:{uz:'Ilmiy-akademik xizmatlar',ru:'Научно-академические услуги',en:'Academic services'}},
     {id:'c2',name:{uz:'Taqdimot va dizayn',ru:'Презентации и дизайн',en:'Presentations & design'}},
@@ -435,7 +435,7 @@ function load(){
   if (!d) return JSON.parse(JSON.stringify(SEED));
   ['products','portfolio','freelancers'].forEach(k => { if (!d[k]) d[k] = JSON.parse(JSON.stringify(SEED[k])); });
   (d.services || []).forEach(s => { if (!s.img && ART[s.id]) s.img = ART[s.id]; });
-  if (d.settings && d.settings.phone) d.settings.phone = d.settings.phone.split('+998 90 278 50 95').join('+998 92 182 50 85');
+  if (d.settings && d.settings.phone) d.settings.phone = d.settings.phone.split('+998 92 182 50 85').join('+998 92 182 50 85');
   return d;
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} }
