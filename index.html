@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILMIY HUB — sayt va admin panel</title>
+<meta name="description" content="ILMIY HUB: uch tilli (uz, ru, en) ilmiy-ta’limiy xizmatlar katalogi va buyurtma sayti. Mahsulotlar do‘koni, portfolio va mutaxassislar bo‘limi ham bor.">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#16213a;--muted:#5b6478;--brand:#2b5be0;--brand2:#7a3ee8;--line:#e3e7f0;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.5px;font-size:20px;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+select,input,textarea,button{font:inherit}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{opacity:.92}
+.btn.ghost{background:#eef2ff;color:var(--brand)}
+.btn.danger{background:var(--bad)}
+.btn.small{padding:6px 10px;font-size:13px}
+.hero{padding:64px 20px;text-align:center;background:linear-gradient(135deg,#2b5be0 0%,#7a3ee8 100%);color:#fff}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:0 0 12px}
+.hero p{max-width:640px;margin:0 auto 24px;opacity:.95}
+.hero .btn{background:#fff;color:var(--brand)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .cat{font-size:12px;color:var(--brand);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.price{font-weight:700}
+.meta{font-size:13px;color:var(--muted)}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.form input,.form select,.form textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.msg{grid-column:1/-1;padding:12px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#dcfce7;color:#166534}
+.msg.err{display:block;background:#fee2e2;color:#991b1b}
+.about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:24px}
+.stat{background:var(--bg);border-radius:14px;padding:20px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--brand)}
+.contact p{margin:4px 0;font-size:16px}
+footer{text-align:center;color:var(--muted);padding:28px 20px;font-size:14px;border-top:1px solid var(--line);background:#fff}
+/* admin */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:1000px;padding:24px;position:relative}
+.close{position:absolute;right:14px;top:8px;background:none;border:0;font-size:28px;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.panel{display:none}
+.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.admin-form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.admin-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
+.admin-form input,.admin-form select,.admin-form textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.admin-form .full{grid-column:1/-1}
+.login{max-width:340px;margin:20px auto;display:flex;flex-direction:column;gap:10px}
+.login input{padding:10px;border:1px solid var(--line);border-radius:10px}
+.hidden{display:none!important}
+.err{color:var(--bad);font-size:14px;min-height:18px}
+@media(max-width:700px){.form{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ILMIY HUB</div>
+  <nav>
+    <a href="#services" data-i18n="nav_services">Xizmatlar</a>
+    <a href="#order" data-i18n="nav_order">Buyurtma</a>
+    <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+    <a href="#store" data-i18n="nav_store">Do‘kon</a>
+    <a href="#portfolio" data-i18n="nav_pf">Portfolio</a>
+    <a href="#freelancers" data-i18n="nav_fl">Mutaxassislar</a>
+    <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+  </nav>
+  <select id="langSel" aria-label="Til">
+    <option value="uz">O‘zbekcha</option>
+    <option value="ru">Русский</option>
+    <option value="en">English</option>
+  </select>
+  <button class="btn ghost small" id="adminBtn">Admin</button>
+</header>
+
+<section class="hero">
+  <h1 data-i18n="hero_t">G‘oyangizni tayyor mahsulotga aylantiramiz!</h1>
+  <p data-i18n="hero_s">Ilmiy ishlar, taqdimotlar, xaritalar, mobil ilovalar va ta’limiy resurslar bir platformada.</p>
+  <a class="btn" href="#order" data-i18n="hero_b">Buyurtma berish →</a>
+</section>
+
+<section id="services" class="wrap">
+  <h2 data-i18n="svc_t">Xizmatlar katalogi</h2>
+  <p class="sub" data-i18n="svc_s">Kategoriyani tanlang yoki xizmatni qidiring.</p>
+  <div class="toolbar"><input id="search" class="search" type="search" placeholder="Xizmat qidirish..." data-i18n-ph="search"></div>
+  <div class="toolbar" id="catChips"></div>
+  <div class="grid" id="svcGrid"></div>
+</section>
+
+<section id="order" class="wrap" style="padding-top:0">
+  <h2 data-i18n="order_t">Buyurtma berish</h2>
+  <p class="sub">Texnik topshiriqni qisqacha yozing — menejerimiz narx va muddatni kelishib oladi.</p>
+  <form id="orderForm" class="form">
+    <label>
+      <span data-i18n="f_service">Xizmat</span>
+      <select id="o_service"></select>
+    </label>
+    <label>
+      <span data-i18n="f_topic">Mavzu yoki loyiha nomi</span>
+      <input id="o_topic" type="text">
+    </label>
+    <label>
+      <span data-i18n="f_size">Hajmi</span>
+      <select id="o_size">
+        <option value="small" data-i18n="size_s">Kichik</option>
+        <option value="medium" data-i18n="size_m">O‘rta</option>
+        <option value="large" data-i18n="size_l">Katta</option>
+        <option value="tbd" data-i18n="size_x">Kelishiladi</option>
+      </select>
+    </label>
+    <label>
+      <span data-i18n="f_deadline">Topshirish muddati</span>
+      <select id="o_deadline">
+        <option value="3" data-i18n="dl3">3 kun</option>
+        <option value="5" data-i18n="dl5">5 kun</option>
+        <option value="7" data-i18n="dl7">7 kun</option>
+        <option value="tbd" data-i18n="agree">Kelishiladi</option>
+      </select>
+    </label>
+    <label>
+      <span data-i18n="f_name">Ism familiya</span>
+      <input id="o_name" type="text" required>
+    </label>
+    <label>
+      <span data-i18n="f_phone">Telefon</span>
+      <input id="o_phone" type="tel" required placeholder="+998">
+    </label>
+    <label class="full">
+      <span data-i18n="f_email">Elektron pochta</span>
+      <input id="o_email" type="email">
+    </label>
+    <label class="full">
+      <span data-i18n="f_note">Qo‘shimcha izoh</span>
+      <textarea id="o_note" rows="4"></textarea>
+    </label>
+    <div class="full"><button class="btn" type="submit" data-i18n="f_send">Buyurtmani yuborish</button></div>
+    <div id="orderMsg" class="msg"></div>
+  </form>
+</section>
+
+<section id="store" class="wrap" style="padding-top:0">
+  <h2 data-i18n="store_t">Mahsulotlar do‘koni</h2>
+  <p class="sub" data-i18n="store_s">Tayyor raqamli mahsulotlar.</p>
+  <div class="grid" id="prodGrid"></div>
+</section>
+
+<section id="portfolio" class="wrap" style="padding-top:0">
+  <h2 data-i18n="pf_t">Portfolio</h2>
+  <p class="sub" data-i18n="pf_s">Bajarilgan ishlar namunalari.</p>
+  <div class="grid" id="pfGrid"></div>
+</section>
+
+<section id="freelancers" class="wrap" style="padding-top:0">
+  <h2 data-i18n="fl_t">Mutaxassislar</h2>
+  <p class="sub" data-i18n="fl_s">Frilanserlar va ilmiy maslahatchilar.</p>
+  <div class="grid" id="flGrid"></div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2 data-i18n="about_t">Biz haqimizda</h2>
+    <p class="sub" data-i18n="about_s">ILMIY HUB — ilmiy tadqiqot, ta’lim metodikasi va raqamli texnologiyalar markazi.</p>
+    <div class="stats">
+      <div class="stat"><b>12</b><span data-i18n="stat1">Kategoriya</span></div>
+      <div class="stat"><b>100+</b><span data-i18n="stat2">Xizmat turi</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat3">Til</span></div>
+      <div class="stat"><b>6</b><span data-i18n="stat4">Foydalanuvchi roli</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <h2 data-i18n="contact_t">Aloqa</h2>
+  <p><span data-i18n="phone">Telefon</span>: <b id="cPhone"></b></p>
+  <p><span data-i18n="email">Email</span>: <b id="cEmail"></b></p>
+</section>
+
+<footer id="footName">ILMIY HUB</footer>
+
+<!-- ADMIN PANEL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="closeAdmin" aria-label="Yopish">×</button>
+
+    <div id="loginArea" class="login">
+      <h2 style="font-size:22px">Administrator kirishi</h2>
+      <input id="a_pass" type="password" placeholder="Parol">
+      <button class="btn" id="loginBtn">Kirish</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+
+    <div id="adminArea" class="hidden">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="font-size:22px;margin:0">Boshqaruv paneli</h2>
+        <button class="btn ghost small" id="logoutBtn">Chiqish</button>
+      </div>
+      <div class="tabs">
+        <button class="btn small" data-tab="svc">Xizmatlar</button>
+        <button class="btn small ghost" data-tab="cat">Kategoriyalar</button>
+        <button class="btn small ghost" data-tab="ord">Buyurtmalar</button>
+        <button class="btn small ghost" data-tab="prod">Mahsulotlar</button>
+        <button class="btn small ghost" data-tab="pf">Portfolio</button>
+        <button class="btn small ghost" data-tab="fl">Mutaxassislar</button>
+        <button class="btn small ghost" data-tab="set">Sozlamalar</button>
+      </div>
+
+      <div class="panel on" id="p_svc">
+        <div class="box">
+          <h3 id="s_title" style="margin-top:0">Yangi xizmat qo‘shish</h3>
+          <div class="admin-form">
+            <label>Kategoriya <select id="s_cat"></select></label>
+            <label>Narx turi
+              <select id="s_ptype">
+                <option value="starting">Boshlang‘ich narx (dan)</option>
+                <option value="fixed">Qat’iy narx</option>
+                <option value="custom">Kelishiladi</option>
+              </select>
+            </label>
+            <label>Narx (so‘m) <input id="s_price" type="number" min="0" value="0"></label>
+            <label>Nomi (o‘zbekcha) <input id="s_tuz" type="text"></label>
+            <label>Nomi (ruscha) <input id="s_tru" type="text"></label>
+            <label>Nomi (inglizcha) <input id="s_ten" type="text"></label>
+            <label>Tavsif (o‘zbekcha) <textarea id="s_duz" rows="2"></textarea></label>
+            <label>Tavsif (ruscha) <textarea id="s_dru" rows="2"></textarea></label>
+            <label>Tavsif (inglizcha) <textarea id="s_den" rows="2"></textarea></label>
+            <label>Bajarish muddati (kun) <input id="s_days" type="text" placeholder="2-5"></label>
+            <label style="flex-direction:row;align-items:center;gap:8px"><input id="s_active" type="checkbox" checked> Faol (saytda ko‘rinadi)</label>
+            <div class="full row">
+              <button class="btn" id="s_save">Saqlash</button>
+              <button class="btn ghost" id="s_cancel">Bekor qilish</button>
+              <span class="err" id="s_msg"></span>
+            </div>
+          </div>
+        </div>
+        <div id="svcTable"></div>
+      </div>
+
+      <div class="panel" id="p_cat">
+        <div class="box">
+          <div class="admin-form">
+            <label>Nomi (o‘zbekcha) <input id="c_uz" type="text"></label>
+            <label>Nomi (ruscha) <input id="c_ru" type="text"></label>
+            <label>Nomi (inglizcha) <input id="c_en" type="text"></label>
+            <div class="full row"><button class="btn" id="c_save">Kategoriya qo‘shish</button><span class="err" id="c_msg"></span></div>
+          </div>
+        </div>
+        <div id="catList"></div>
+      </div>
+
+      <div class="panel" id="p_ord">
+        <div id="ordTable"></div>
+      </div>
+
+      <div class="panel" id="p_prod">
+        <div class="box"><div class="admin-form">
+          <label>Nomi (o‘zbekcha) <input id="pr_title" type="text"></label>
+          <label>Format (PPTX, PDF, APK, HTML) <input id="pr_format" type="text"></label>
+          <label>Narx (so‘m) <input id="pr_price" type="number" min="0" value="0"></label>
+          <label class="full">Tavsif <textarea id="pr_desc" rows="2"></textarea></label>
+          <label style="flex-direction:row;align-items:center;gap:8px"><input id="pr_active" type="checkbox" checked> Faol</label>
+          <div class="full row"><button class="btn" id="pr_save">Saqlash</button><span class="err" id="pr_msg"></span></div>
+        </div></div>
+        <div id="prodTable"></div>
+      </div>
+
+      <div class="panel" id="p_pf">
+        <div class="box"><div class="admin-form">
+          <label>Nomi (o‘zbekcha) <input id="pf_title" type="text"></label>
+          <label>Kategoriya <select id="pf_cat"></select></label>
+          <label>Demo havolasi (ixtiyoriy) <input id="pf_link" type="text" placeholder="https://..."></label>
+          <label class="full">Tavsif <textarea id="pf_desc" rows="2"></textarea></label>
+          <div class="full row"><button class="btn" id="pf_save">Saqlash</button><span class="err" id="pf_msg"></span></div>
+        </div></div>
+        <div id="pfTable"></div>
+      </div>
+
+      <div class="panel" id="p_fl">
+        <div class="box"><div class="admin-form">
+          <label>Ism familiya <input id="fl_name" type="text"></label>
+          <label>Soha <input id="fl_field" type="text"></label>
+          <label>Reyting (0–5) <input id="fl_rating" type="number" step="0.1" min="0" max="5" value="0"></label>
+          <label>Bajarilgan buyurtmalar <input id="fl_done" type="number" min="0" value="0"></label>
+          <label class="full">Qisqa tavsif <textarea id="fl_bio" rows="2"></textarea></label>
+          <label style="flex-direction:row;align-items:center;gap:8px"><input id="fl_active" type="checkbox" checked> Faol</label>
+          <div class="full row"><button class="btn" id="fl_save">Saqlash</button><span class="err" id="fl_msg"></span></div>
+        </div></div>
+        <div id="flTable"></div>
+      </div>
+
+      <div class="panel" id="p_set">
+        <div class="box">
+          <div class="admin-form">
+            <label>Sayt nomi <input id="st_name" type="text"></label>
+            <label>Telefon <input id="st_phone" type="text"></label>
+            <label>Email <input id="st_email" type="text"></label>
+            <div class="full row"><button class="btn" id="st_save">Saqlash</button><span class="meta" id="st_msg"></span></div>
+          </div>
+        </div>
+        <p class="meta">Eslatma: ma’lumotlar shu brauzerda saqlanadi. Haqiqiy ko‘p foydalanuvchili ishlash uchun serverli baza (PostgreSQL + backend) kerak.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== SOZLAMA: admin paroli. Almashtirishni unutmang! ====== */
+const ADMIN_PASS = 'ilmihub2026';
+const KEY = 'ilmihub_v1';
+const STATUSES = ['draft','submitted','reviewing','quoted','awaiting_payment','paid','in_progress','review','revision','completed','cancelled','disputed'];
+
+const T = {
+  uz:{nav_services:'Xizmatlar',nav_order:'Buyurtma',nav_about:'Biz haqimizda',nav_contact:'Aloqa',nav_store:'Do‘kon',nav_pf:'Portfolio',nav_fl:'Mutaxassislar',admin:'Admin',store_t:'Mahsulotlar do‘koni',store_s:'Tayyor raqamli mahsulotlar. Sotib olish uchun buyurtma formasi orqali bog‘laning.',pf_t:'Portfolio',pf_s:'Bajarilgan ishlar namunalari.',fl_t:'Mutaxassislar',fl_s:'Frilanserlar va ilmiy maslahatchilar. Hozircha namunaviy profillar.',demo:'Demo',format:'Format',rating:'Reyting',done:'bajarilgan buyurtma',contact_seller:'Bog‘lanish',hero_t:'G‘oyangizni tayyor mahsulotga aylantiramiz!',hero_s:'Ilmiy ishlar, taqdimotlar, xaritalar, mobil ilovalar va ta’limiy resurslar bir platformada.',hero_b:'Buyurtma berish →',svc_t:'Xizmatlar katalogi',svc_s:'Kategoriyani tanlang yoki xizmatni qidiring.',search:'Xizmat qidirish...',all:'Barchasi',from:'dan',days:'kun',agree:'Kelishiladi',order_btn:'Buyurtma berish',order_t:'Buyurtma berish',f_service:'Xizmat',f_topic:'Mavzu yoki loyiha nomi',f_size:'Hajmi',size_s:'Kichik',size_m:'O‘rta',size_l:'Katta',size_x:'Kelishiladi',f_deadline:'Topshirish muddati',dl3:'3 kun',dl5:'5 kun',dl7:'7 kun',f_name:'Ism familiya',f_phone:'Telefon',f_email:'Elektron pochta',f_note:'Qo‘shimcha izoh',f_send:'Buyurtmani yuborish',ok_order:'Buyurtma qabul qilindi! Buyurtma raqami:',err_req:'Ism va telefon majburiy.',about_t:'Biz haqimizda',about_s:'ILMIY HUB — ilmiy tadqiqot, ta’lim metodikasi va raqamli texnologiyalar markazi.',stat1:'Kategoriya',stat2:'Xizmat turi',stat3:'Til',stat4:'Foydalanuvchi roli',contact_t:'Aloqa',phone:'Telefon',email:'Email',none:'Hali ma’lumot yo‘q'},
+  ru:{nav_services:'Услуги',nav_order:'Заказ',nav_about:'О нас',nav_contact:'Контакты',nav_store:'Магазин',nav_pf:'Портфолио',nav_fl:'Специалисты',admin:'Админ',store_t:'Магазин продуктов',store_s:'Готовые цифровые продукты. Для покупки свяжитесь через форму заказа.',pf_t:'Портфолио',pf_s:'Примеры выполненных работ.',fl_t:'Специалисты',fl_s:'Фрилансеры и научные консультанты. Пока примерные профили.',demo:'Демо',format:'Формат',rating:'Рейтинг',done:'выполненных заказов',contact_seller:'Связаться',hero_t:'Превращаем вашу идею в готовый продукт!',hero_s:'Научные работы, презентации, карты, мобильные приложения и образовательные ресурсы на одной платформе.',hero_b:'Сделать заказ →',svc_t:'Каталог услуг',svc_s:'Выберите категорию или найдите услугу.',search:'Поиск услуг...',all:'Все',from:'от',days:'дн.',agree:'Договорная',order_btn:'Заказать',order_t:'Сделать заказ',f_service:'Услуга',f_topic:'Тема или название проекта',f_size:'Объём',size_s:'Небольшой',size_m:'Средний',size_l:'Большой',size_x:'Договорной',f_deadline:'Срок сдачи',dl3:'3 дня',dl5:'5 дней',dl7:'7 дней',f_name:'Имя и фамилия',f_phone:'Телефон',f_email:'Эл. почта',f_note:'Доп. комментарий',f_send:'Отправить заказ',ok_order:'Заказ принят! Номер заказа:',err_req:'Имя и телефон обязательны.',about_t:'О нас',about_s:'ILMIY HUB — центр научных исследований, методики обучения и цифровых технологий.',stat1:'Категорий',stat2:'Видов услуг',stat3:'Языка',stat4:'Роли пользователей',contact_t:'Контакты',phone:'Телефон',email:'Email',none:'Пока нет данных'},
+  en:{nav_services:'Services',nav_order:'Order',nav_about:'About',nav_contact:'Contact',nav_store:'Store',nav_pf:'Portfolio',nav_fl:'Freelancers',admin:'Admin',store_t:'Product store',store_s:'Ready-made digital products. Contact us through the order form to purchase.',pf_t:'Portfolio',pf_s:'Examples of completed work.',fl_t:'Freelancers',fl_s:'Freelancers and research consultants. Sample profiles for now.',demo:'Demo',format:'Format',rating:'Rating',done:'completed orders',contact_seller:'Contact',hero_t:'We turn your idea into a finished product!',hero_s:'Research papers, presentations, maps, mobile apps and educational resources on one platform.',hero_b:'Place an order →',svc_t:'Service catalog',svc_s:'Pick a category or search for a service.',search:'Search services...',all:'All',from:'from',days:'days',agree:'Negotiable',order_btn:'Order',order_t:'Place an order',f_service:'Service',f_topic:'Topic or project name',f_size:'Size',size_s:'Small',size_m:'Medium',size_l:'Large',size_x:'Negotiable',f_deadline:'Delivery time',dl3:'3 days',dl5:'5 days',dl7:'7 days',f_name:'Full name',f_phone:'Phone',f_email:'Email',f_note:'Additional notes',f_send:'Submit order',ok_order:'Order received! Order number:',err_req:'Name and phone are required.',about_t:'About us',about_s:'ILMIY HUB — a center for research, educational methodology and digital technologies.',stat1:'Categories',stat2:'Service types',stat3:'Languages',stat4:'User roles',contact_t:'Contact',phone:'Phone',email:'Email',none:'No data yet'}
+};
+
+const SEED = {
+  settings:{name:'ILMIY HUB',phone:'+998 90 000 00 00',email:'info@ilmihub.uz'},
+  categories:[
+    {id:'c1',name:{uz:'Ilmiy-akademik xizmatlar',ru:'Научно-академические услуги',en:'Academic services'}},
+    {id:'c2',name:{uz:'Taqdimot va dizayn',ru:'Презентации и дизайн',en:'Presentations & design'}},
+    {id:'c3',name:{uz:'Ta’limiy-metodik materiallar',ru:'Учебно-методические материалы',en:'Educational materials'}},
+    {id:'c4',name:{uz:'Kartografiya va GIS',ru:'Картография и ГИС',en:'Cartography & GIS'}},
+    {id:'c5',name:{uz:'Animatsiya va multimedia',ru:'Анимация и мультимедиа',en:'Animation & multimedia'}},
+    {id:'c6',name:{uz:'Veb-dasturlash',ru:'Веб-разработка',en:'Web development'}},
+    {id:'c7',name:{uz:'Mobil ilovalar',ru:'Мобильные приложения',en:'Mobile apps'}},
+    {id:'c8',name:{uz:'Ilmiy tadqiqot va tahlil',ru:'Научные исследования и анализ',en:'Research & analysis'}},
+    {id:'c9',name:{uz:'Sun’iy intellekt',ru:'Искусственный интеллект',en:'Artificial intelligence'}},
+    {id:'c10',name:{uz:'Nashriyot va elektron nashrlar',ru:'Издательство и e-книги',en:'Publishing & e-books'}},
+    {id:'c11',name:{uz:'Fanlar bo‘yicha mahsulotlar',ru:'Предметные продукты',en:'Subject-specific products'}},
+    {id:'c12',name:{uz:'Konsalting',ru:'Консалтинг',en:'Consulting'}}
+  ],
+  services:[
+    {id:'s1',cat:'c2',title:{uz:'Ilmiy taqdimot tayyorlash',ru:'Научная презентация',en:'Scientific presentation'},desc:{uz:'Konferensiya, seminar va himoya uchun professional PowerPoint dizayni.',ru:'Профессиональный дизайн PowerPoint для конференций и защит.',en:'Professional PowerPoint design for conferences and defenses.'},price:150000,ptype:'starting',days:'2-5',active:true},
+    {id:'s2',cat:'c1',title:{uz:'Ilmiy maqola (IMRAD)',ru:'Научная статья (IMRAD)',en:'Scientific article (IMRAD)'},desc:{uz:'Ilmiy tahlil, adabiyotlar sharhi va jurnal talablariga moslashtirish.',ru:'Научный анализ, обзор литературы, адаптация под требования журнала.',en:'Scientific analysis, literature review, journal-format adaptation.'},price:0,ptype:'custom',days:'7-14',active:true},
+    {id:'s3',cat:'c4',title:{uz:'Interaktiv xarita',ru:'Интерактивная карта',en:'Interactive map'},desc:{uz:'Veb-xarita, mavzuli qatlamlar va ma’lumotlar bilan ishlash.',ru:'Веб-карта с тематическими слоями и данными.',en:'Web map with thematic layers and data.'},price:400000,ptype:'starting',days:'5-10',active:true},
+    {id:'s4',cat:'c3',title:{uz:'Dars ishlanmasi',ru:'План урока',en:'Lesson plan'},desc:{uz:'Zamonaviy dars ssenariysi va texnologik xarita.',ru:'Современный сценарий урока и технологическая карта.',en:'Modern lesson scenario and technology map.'},price:80000,ptype:'fixed',days:'1-3',active:true},
+    {id:'s5',cat:'c6',title:{uz:'Ta’limiy veb-sayt',ru:'Образовательный сайт',en:'Educational website'},desc:{uz:'Fan yoki ta’lim loyihasi uchun responsive veb-sayt.',ru:'Адаптивный сайт для учебного проекта.',en:'Responsive website for a subject or education project.'},price:900000,ptype:'starting',days:'10-20',active:true},
+    {id:'s6',cat:'c7',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun bilim nazorati ilovasi, offline ishlaydi.',ru:'Android-приложение для тестирования, работает офлайн.',en:'Android quiz app that works offline.'},price:1500000,ptype:'starting',days:'14-30',active:true},
+    {id:'s7',cat:'c8',title:{uz:'Statistik tahlil',ru:'Статистический анализ',en:'Statistical analysis'},desc:{uz:'So‘rovnoma natijalarini SPSS, Excel yoki Python bilan tahlil qilish.',ru:'Анализ опросов в SPSS, Excel или Python.',en:'Survey analysis with SPSS, Excel or Python.'},price:200000,ptype:'starting',days:'3-7',active:true},
+    {id:'s8',cat:'c5',title:{uz:'Ta’lim animatsiyasi',ru:'Образовательная анимация',en:'Educational animation'},desc:{uz:'Jarayonlarni tushuntiruvchi qisqa 2D animatsiya.',ru:'Короткая 2D-анимация, объясняющая процессы.',en:'Short 2D animation explaining processes.'},price:350000,ptype:'starting',days:'5-10',active:true}
+  ],
+  orders:[],
+  products:[
+    {id:'p1',title:{uz:'Ilmiy taqdimot shabloni (PPTX)',ru:'Шаблон научной презентации (PPTX)',en:'Scientific presentation template (PPTX)'},desc:{uz:'Himoya va konferensiyalar uchun tayyor slayd shablonlari to‘plami.',ru:'Готовый набор слайдов для защит и конференций.',en:'Ready-made slide set for defenses and conferences.'},price:120000,format:'PPTX',active:true},
+    {id:'p2',title:{uz:'Geografik test bazasi (HTML)',ru:'База тестов по географии (HTML)',en:'Geography test bank (HTML)'},desc:{uz:'Maktab va universitet uchun tayyor interaktiv testlar.',ru:'Интерактивные тесты для школ и вузов.',en:'Interactive tests for schools and universities.'},price:90000,format:'HTML',active:true},
+    {id:'p3',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun offline ishlaydigan bilim nazorati ilovasi.',ru:'Офлайн-приложение для тестов на Android.',en:'Offline Android quiz app.'},price:500000,format:'APK',active:true}
+  ],
+  portfolio:[
+    {id:'f1',cat:'c2',title:{uz:'Himoya taqdimoti (30 slayd)',ru:'Презентация защиты (30 слайдов)',en:'Defense presentation (30 slides)'},desc:{uz:'Magistrlik himoyasi uchun dizayn va tuzilma.',ru:'Дизайн и структура для защиты магистерской.',en:'Design and structure for a master’s defense.'},link:''},
+    {id:'f2',cat:'c4',title:{uz:'Viloyat iqlim xaritasi',ru:'Карта климата области',en:'Regional climate map'},desc:{uz:'Mavzuli xarita va ma’lumotlar qatlamlari.',ru:'Тематическая карта со слоями данных.',en:'Thematic map with data layers.'},link:''},
+    {id:'f3',cat:'c7',title:{uz:'Elektron darslik ilovasi',ru:'Приложение электронного учебника',en:'E-textbook app'},desc:{uz:'Offline ishlaydigan mobil darslik.',ru:'Офлайн мобильный учебник.',en:'Offline mobile textbook.'},link:''}
+  ],
+  freelancers:[
+    {id:'m1',name:'Namuna mutaxassis 1',field:{uz:'Ilmiy-metodik maslahat',ru:'Научно-методическая консультация',en:'Research & methodology advice'},bio:{uz:'Tadqiqot metodologiyasi va ilmiy tahrir bo‘yicha tajriba.',ru:'Опыт в методологии исследований и научном редактировании.',en:'Experience in research methodology and scientific editing.'},rating:4.9,done:42,active:true},
+    {id:'m2',name:'Namuna mutaxassis 2',field:{uz:'GIS va kartografiya',ru:'ГИС и картография',en:'GIS & cartography'},bio:{uz:'Mavzuli va interaktiv xaritalar tayyorlash.',ru:'Тематические и интерактивные карты.',en:'Thematic and interactive maps.'},rating:4.8,done:31,active:true},
+    {id:'m3',name:'Namuna mutaxassis 3',field:{uz:'Taqdimot dizayni',ru:'Дизайн презентаций',en:'Presentation design'},bio:{uz:'Ilmiy taqdimot va infografika dizayni.',ru:'Дизайн научных презентаций и инфографики.',en:'Scientific presentations and infographics.'},rating:4.7,done:58,active:true}
+  ]
+};
+
+let data = load();
+let lang = 'uz';
+try { lang = localStorage.getItem('ilmihub_lang') || 'uz'; } catch(e) {}
+let curCat = 'all', editId = null, adminOK = false;
+
+function load(){
+  let d = null;
+  try { const r = localStorage.getItem(KEY); if (r) d = JSON.parse(r); } catch(e) {}
+  if (!d) return JSON.parse(JSON.stringify(SEED));
+  ['products','portfolio','freelancers'].forEach(k => { if (!d[k]) d[k] = JSON.parse(JSON.stringify(SEED[k])); });
+  return d;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function L(o){ return (o && (o[lang] || o.uz)) || ''; }
+function t(k){ return (T[lang] && T[lang][k]) || T.uz[k] || k; }
+function $(id){ return document.getElementById(id); }
+function val(id){ return $(id).value; }
+function catName(id){ const c = data.categories.find(x => x.id === id); return c ? L(c.name) : '—'; }
+function fmtPrice(s){
+  const n = Number(s.price).toLocaleString('ru-RU');
+  if (s.ptype === 'custom') return t('agree');
+  if (s.ptype === 'fixed') return n + " so'm";
+  return t('from') + ' ' + n + " so'm";
+}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  $('langSel').value = lang;
+  $('footName').textContent = data.settings.name;
+  $('cPhone').textContent = data.settings.phone;
+  $('cEmail').textContent = data.settings.email;
+  renderStore(); renderPortfolio(); renderFreelancers();
+  renderCats(); renderServices(); renderOrderSelect();
+  if (adminOK) renderAdmin();
+}
+
+/* ---------- Public ---------- */
+function renderCats(){
+  const box = $('catChips');
+  box.innerHTML = `<button class="chip ${curCat==='all'?'on':''}" data-c="all">${esc(t('all'))}</button>` +
+    data.categories.map(c => `<button class="chip ${curCat===c.id?'on':''}" data-c="${c.id}">${esc(L(c.name))}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { curCat = b.dataset.c; renderCats(); renderServices(); });
+}
+
+function renderServices(){
+  const q = val('search').toLowerCase().trim();
+  const list = data.services.filter(s => s.active &&
+    (curCat === 'all' || s.cat === curCat) &&
+    (!q || L(s.title).toLowerCase().includes(q) || L(s.desc).toLowerCase().includes(q)));
+  $('svcGrid').innerHTML = list.length ? list.map(s => `
+    <div class="card">
+      <span class="cat">${esc(catName(s.cat))}</span>
+      <h3>${esc(L(s.title))}</h3>
+      <p>${esc(L(s.desc))}</p>
+      <div class="price">${esc(fmtPrice(s))}</div>
+      <div class="meta">⏱ ${esc(s.days)} ${esc(t('days'))}</div>
+      <button class="btn small" data-order="${s.id}">${esc(t('order_btn'))}</button>
+    </div>`).join('') : `<p class="meta">${esc(t('none'))}</p>`;
+  $('svcGrid').querySelectorAll('[data-order]').forEach(b => b.onclick = () => {
+    $('o_service').value = b.dataset.order;
+    $('order').scrollIntoView({behavior:'smooth'});
+  });
+}
+
+let editProd = null, editPf = null, editFl = null;
+const money = n => Number(n).toLocaleString('ru-RU') + " so'm";
+function ml(uz, o){ return {uz, ru: (o && o.ru) || uz, en: (o && o.en) || uz}; }
+
+function renderStore(){
+  $('prodGrid').innerHTML = data.products.filter(p => p.active).map(p => `
+    <div class="card"><span class="cat">${esc(p.format)}</span><h3>${esc(L(p.title))}</h3><p>${esc(L(p.desc))}</p>
+    <div class="price">${esc(money(p.price))}</div>
+    <button class="btn small" data-buy="${esc(L(p.title))}">${esc(t('contact_seller'))}</button></div>`).join('') || `<p class="meta">${esc(t('none'))}</p>`;
+  $('prodGrid').querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { $('o_topic').value = b.dataset.buy; $('order').scrollIntoView({behavior:'smooth'}); });
+}
+
+function renderPortfolio(){
+  $('pfGrid').innerHTML = data.portfolio.map(p => `
+    <div class="card"><span class="cat">${esc(catName(p.cat))}</span><h3>${esc(L(p.title))}</h3><p>${esc(L(p.desc))}</p>
+    ${p.link ? `<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t('demo'))}</a>` : ''}</div>`).join('') || `<p class="meta">${esc(t('none'))}</p>`;
+}
+
+function renderFreelancers(){
+  $('flGrid').innerHTML = data.freelancers.filter(f => f.active).map(f => `
+    <div class="card"><span class="cat">${esc(L(f.field))}</span><h3>${esc(f.name)}</h3><p>${esc(L(f.bio))}</p>
+    <div class="meta">⭐ ${esc(f.rating)} · ${esc(f.done)} ${esc(t('done'))}</div>
+    <button class="btn small" data-hire="${esc(f.name)}">${esc(t('contact_seller'))}</button></div>`).join('') || `<p class="meta">${esc(t('none'))}</p>`;
+  $('flGrid').querySelectorAll('[data-hire]').forEach(b => b.onclick = () => { $('o_topic').value = 'Mutaxassis: ' + b.dataset.hire; $('order').scrollIntoView({behavior:'smooth'}); });
+}
+
+function bindRows(id, onEdit, key){
+  $(id).querySelectorAll('[data-ed]').forEach(b => b.onclick = () => onEdit(b.dataset.ed));
+  $(id).querySelectorAll('[data-del]').forEach(b => b.onclick = () => { data[key] = data[key].filter(x => x.id !== b.dataset.del); save(); renderAll(); });
+}
+
+function renderAdminExtra(){
+  $('pf_cat').innerHTML = data.categories.map(c => `<option value="${c.id}">${esc(L(c.name))}</option>`).join('');
+  const btns = id => `<td class="row"><button class="btn ghost small" data-ed="${id}">Tahrirlash</button><button class="btn danger small" data-del="${id}">O‘chirish</button></td>`;
+  $('prodTable').innerHTML = `<table><tr><th>Mahsulot</th><th>Format</th><th>Narx</th><th>Holat</th><th></th></tr>` + data.products.map(p => `<tr><td>${esc(L(p.title))}</td><td>${esc(p.format)}</td><td>${esc(money(p.price))}</td><td>${p.active ? 'Faol' : 'Nofaol'}</td>${btns(p.id)}</tr>`).join('') + '</table>';
+  $('pfTable').innerHTML = `<table><tr><th>Ish</th><th>Kategoriya</th><th></th></tr>` + data.portfolio.map(p => `<tr><td>${esc(L(p.title))}</td><td>${esc(catName(p.cat))}</td>${btns(p.id)}</tr>`).join('') + '</table>';
+  $('flTable').innerHTML = `<table><tr><th>Mutaxassis</th><th>Soha</th><th>Reyting · buyurtma</th><th>Holat</th><th></th></tr>` + data.freelancers.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(L(f.field))}</td><td>${esc(f.rating)} · ${esc(f.done)}</td><td>${f.active ? 'Faol' : 'Nofaol'}</td>${btns(f.id)}</tr>`).join('') + '</table>';
+  bindRows('prodTable', editProdF, 'products');
+  bindRows('pfTable', editPfF, 'portfolio');
+  bindRows('flTable', editFlF, 'freelancers');
+}
+
+function editProdF(id){ const p = data.products.find(x => x.id === id); if (!p) return; editProd = id; $('pr_title').value = p.title.uz; $('pr_format').value = p.format; $('pr_price').value = p.price; $('pr_desc').value = p.desc.uz; $('pr_active').checked = !!p.active; $('p_prod').scrollIntoView({behavior:'smooth'}); }
+function editPfF(id){ const p = data.portfolio.find(x => x.id === id); if (!p) return; editPf = id; $('pf_title').value = p.title.uz; $('pf_cat').value = p.cat; $('pf_link').value = p.link || ''; $('pf_desc').value = p.desc.uz; $('p_pf').scrollIntoView({behavior:'smooth'}); }
+function editFlF(id){ const f = data.freelancers.find(x => x.id === id); if (!f) return; editFl = id; $('fl_name').value = f.name; $('fl_field').value = f.field.uz; $('fl_bio').value = f.bio.uz; $('fl_rating').value = f.rating; $('fl_done').value = f.done; $('fl_active').checked = !!f.active; $('p_fl').scrollIntoView({behavior:'smooth'}); }
+
+$('pr_save').onclick = () => {
+  const uz = val('pr_title').trim();
+  if (!uz) { $('pr_msg').textContent = 'O‘zbekcha nomi majburiy.'; return; }
+  const old = data.products.find(x => x.id === editProd);
+  const d = val('pr_desc').trim();
+  const obj = {title: ml(uz, old && old.title), desc: ml(d, old && old.desc), price: Number(val('pr_price')) || 0, format: val('pr_format').trim() || 'PDF', active: $('pr_active').checked};
+  if (old) Object.assign(old, obj); else data.products.push({id: uid(), ...obj});
+  editProd = null;
+  ['pr_title','pr_format','pr_desc'].forEach(i => $(i).value = ''); $('pr_price').value = 0; $('pr_active').checked = true; $('pr_msg').textContent = '';
+  save(); renderAll();
+};
+
+$('pf_save').onclick = () => {
+  const uz = val('pf_title').trim();
+  if (!uz) { $('pf_msg').textContent = 'O‘zbekcha nomi majburiy.'; return; }
+  const old = data.portfolio.find(x => x.id === editPf);
+  const d = val('pf_desc').trim();
+  const obj = {title: ml(uz, old && old.title), desc: ml(d, old && old.desc), cat: val('pf_cat'), link: val('pf_link').trim()};
+  if (old) Object.assign(old, obj); else data.portfolio.push({id: uid(), ...obj});
+  editPf = null;
+  ['pf_title','pf_desc','pf_link'].forEach(i => $(i).value = ''); $('pf_msg').textContent = '';
+  save(); renderAll();
+};
+
+$('fl_save').onclick = () => {
+  const name = val('fl_name').trim();
+  if (!name) { $('fl_msg').textContent = 'Ism majburiy.'; return; }
+  const old = data.freelancers.find(x => x.id === editFl);
+  const obj = {name, field: ml(val('fl_field').trim(), old && old.field), bio: ml(val('fl_bio').trim(), old && old.bio), rating: Number(val('fl_rating')) || 0, done: Number(val('fl_done')) || 0, active: $('fl_active').checked};
+  if (old) Object.assign(old, obj); else data.freelancers.push({id: uid(), ...obj});
+  editFl = null;
+  ['fl_name','fl_field','fl_bio'].forEach(i => $(i).value = ''); $('fl_rating').value = 0; $('fl_done').value = 0; $('fl_active').checked = true; $('fl_msg').textContent = '';
+  save(); renderAll();
+};
+
+function renderOrderSelect(){
+  const cur = $('o_service').value;
+  $('o_service').innerHTML = data.services.filter(s => s.active)
+    .map(s => `<option value="${s.id}">${esc(L(s.title))}</option>`).join('');
+  if (cur) $('o_service').value = cur;
+}
+
+$('search').oninput = renderServices;
+
+$('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = val('o_name').trim(), phone = val('o_phone').trim();
+  const msg = $('orderMsg');
+  if (!name || !phone) { msg.className = 'msg err'; msg.textContent = t('err_req'); return; }
+  const num = 'IH-' + Date.now().toString(36).toUpperCase().slice(-6);
+  data.orders.unshift({
+    id: uid(), num, service: val('o_service'), topic: val('o_topic').trim(),
+    size: val('o_size'), deadline: val('o_deadline'), name, phone,
+    email: val('o_email').trim(), note: val('o_note').trim(),
+    status: 'submitted', date: new Date().toISOString()
+  });
+  save();
+  msg.className = 'msg ok';
+  msg.textContent = t('ok_order') + ' ' + num;
+  e.target.reset();
+  renderOrderSelect();
+});
+
+$('langSel').onchange = e => {
+  lang = e.target.value;
+  try { localStorage.setItem('ilmihub_lang', lang); } catch(err) {}
+  applyLang();
+};
+
+/* ---------- Admin ---------- */
+$('adminBtn').onclick = () => { $('overlay').classList.add('open'); renderAdminGate(); };
+$('closeAdmin').onclick = () => $('overlay').classList.remove('open');
+$('overlay').onclick = e => { if (e.target === $('overlay')) $('overlay').classList.remove('open'); };
+
+function renderAdminGate(){
+  $('loginArea').classList.toggle('hidden', adminOK);
+  $('adminArea').classList.toggle('hidden', !adminOK);
+  if (adminOK) renderAdmin();
+}
+
+$('loginBtn').onclick = () => {
+  if (val('a_pass') === ADMIN_PASS) {
+    adminOK = true; $('a_pass').value = ''; $('loginErr').textContent = '';
+    renderAdminGate();
+  } else {
+    $('loginErr').textContent = 'Parol noto‘g‘ri';
+  }
+};
+$('a_pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+$('logoutBtn').onclick = () => { adminOK = false; renderAdminGate(); };
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(n){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p_' + n));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('ghost', b.dataset.tab !== n));
+}
+
+function renderAdmin(){
+  $('s_cat').innerHTML = data.categories.map(c => `<option value="${c.id}">${esc(L(c.name))}</option>`).join('');
+  renderAdminServices(); renderAdminCats(); renderAdminOrders(); renderSettingsForm(); renderAdminExtra();
+}
+
+function renderAdminServices(){
+  $('svcTable').innerHTML = `<table><tr><th>Xizmat</th><th>Kategoriya</th><th>Narx</th><th>Holat</th><th></th></tr>` +
+    data.services.map(s => `<tr>
+      <td>${esc(L(s.title))}</td><td>${esc(catName(s.cat))}</td><td>${esc(fmtPrice(s))}</td>
+      <td>${s.active ? 'Faol' : 'Nofaol'}</td>
+      <td class="row"><button class="btn ghost small" data-ed="${s.id}">Tahrirlash</button><button class="btn danger small" data-del="${s.id}">O‘chirish</button></td>
+    </tr>`).join('') + '</table>';
+  $('svcTable').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editService(b.dataset.ed));
+  $('svcTable').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    data.services = data.services.filter(x => x.id !== b.dataset.del);
+    save(); renderAll();
+  });
+}
+
+function clearSvcForm(){
+  ['s_tuz','s_tru','s_ten','s_duz','s_dru','s_den','s_days'].forEach(i => $(i).value = '');
+  $('s_price').value = 0; $('s_ptype').value = 'starting'; $('s_active').checked = true;
+  $('s_title').textContent = 'Yangi xizmat qo‘shish';
+  $('s_save').textContent = 'Saqlash';
+  $('s_msg').textContent = ''; editId = null;
+}
+
+function editService(id){
+  const s = data.services.find(x => x.id === id); if (!s) return;
+  editId = id;
+  $('s_cat').value = s.cat; $('s_ptype').value = s.ptype; $('s_price').value = s.price;
+  $('s_tuz').value = s.title.uz; $('s_tru').value = s.title.ru || ''; $('s_ten').value = s.title.en || '';
+  $('s_duz').value = s.desc.uz; $('s_dru').value = s.desc.ru || ''; $('s_den').value = s.desc.en || '';
+  $('s_days').value = s.days; $('s_active').checked = !!s.active;
+  $('s_title').textContent = 'Xizmatni tahrirlash';
+  $('s_save').textContent = 'Yangilash';
+  $('p_svc').scrollIntoView({behavior:'smooth'});
+}
+
+$('s_cancel').onclick = clearSvcForm;
+$('s_save').onclick = () => {
+  const uz = val('s_tuz').trim();
+  if (!uz) { $('s_msg').textContent = 'O‘zbekcha nomi majburiy.'; return; }
+  const ru = val('s_tru').trim() || uz, en = val('s_ten').trim() || uz;
+  const duz = val('s_duz').trim();
+  const obj = {
+    cat: val('s_cat'), ptype: val('s_ptype'), price: Number(val('s_price')) || 0,
+    title: {uz, ru, en},
+    desc: {uz: duz, ru: val('s_dru').trim() || duz, en: val('s_den').trim() || duz},
+    days: val('s_days').trim() || '—', active: $('s_active').checked
+  };
+  if (editId) Object.assign(data.services.find(x => x.id === editId), obj);
+  else data.services.push({id: uid(), ...obj});
+  save(); clearSvcForm(); renderAll();
+};
+
+function renderAdminCats(){
+  $('catList').innerHTML = `<table><tr><th>Kategoriya</th><th></th></tr>` +
+    data.categories.map(c => `<tr><td>${esc(L(c.name))}</td>
+      <td><button class="btn danger small" data-cdel="${c.id}">O‘chirish</button></td></tr>`).join('') + '</table>';
+  $('catList').querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => {
+    const id = b.dataset.cdel;
+    if (data.services.some(s => s.cat === id)) { $('c_msg').textContent = 'Bu kategoriyada xizmatlar bor. Avval ularni o‘chiring yoki boshqa kategoriyaga o‘tkazing.'; return; }
+    data.categories = data.categories.filter(x => x.id !== id);
+    save(); renderAll();
+  });
+}
+
+$('c_save').onclick = () => {
+  const uz = val('c_uz').trim();
+  if (!uz) { $('c_msg').textContent = 'O‘zbekcha nomi majburiy.'; return; }
+  data.categories.push({id: uid(), name: {uz, ru: val('c_ru').trim() || uz, en: val('c_en').trim() || uz}});
+  save();
+  ['c_uz','c_ru','c_en'].forEach(i => $(i).value = '');
+  $('c_msg').textContent = ''; renderAll();
+};
+
+function renderAdminOrders(){
+  $('ordTable').innerHTML = data.orders.length ?
+    `<table><tr><th>Raqam</th><th>Sana</th><th>Mijoz</th><th>Xizmat</th><th>Holat</th></tr>` +
+    data.orders.map(o => {
+      const s = data.services.find(x => x.id === o.service);
+      return `<tr>
+        <td>${esc(o.num)}</td>
+        <td>${new Date(o.date).toLocaleDateString('ru-RU')}</td>
+        <td>${esc(o.name)}<br><span class="meta">${esc(o.phone)}${o.email ? ' · ' + esc(o.email) : ''}</span>${o.note ? '<br><span class="meta">' + esc(o.note) + '</span>' : ''}</td>
+        <td>${s ? esc(L(s.title)) : '—'}${o.topic ? '<br><span class="meta">' + esc(o.topic) + '</span>' : ''}</td>
+        <td><select data-st="${o.id}">${STATUSES.map(x => `<option value="${x}" ${x===o.status?'selected':''}>${x}</option>`).join('')}</select></td>
+      </tr>`;
+    }).join('') + '</table>' : '<p class="meta">Hali buyurtma yo‘q.</p>';
+  $('ordTable').querySelectorAll('[data-st]').forEach(sel => sel.onchange = e => {
+    const o = data.orders.find(x => x.id === sel.dataset.st);
+    if (o) { o.status = e.target.value; save(); }
+  });
+}
+
+function renderSettingsForm(){
+  $('st_name').value = data.settings.name;
+  $('st_phone').value = data.settings.phone;
+  $('st_email').value = data.settings.email;
+}
+$('st_save').onclick = () => {
+  data.settings = {name: val('st_name').trim() || 'ILMIY HUB', phone: val('st_phone').trim(), email: val('st_email').trim()};
+  save(); $('st_msg').textContent = 'Saqlandi ✔';
+  applyLang();
+};
+
+function renderAll(){
+  renderStore(); renderPortfolio(); renderFreelancers();
+  renderCats(); renderServices(); renderOrderSelect();
+  if (adminOK) renderAdmin();
+}
+
+applyLang();
+</script>
+</body>
+</html>
