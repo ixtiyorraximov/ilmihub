@@ -100,6 +100,18 @@ th{color:var(--muted);font-weight:600}
 .hidden{display:none!important}
 .err{color:var(--bad);font-size:14px;min-height:18px}
 @media(max-width:700px){.form{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}}
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(47,143,91,.08);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(47,143,91,.16)}
+.cc::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(139,195,74,.25),transparent 70%)}
+.cc .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));margin-bottom:12px}
+.cc.tg .ic{background:linear-gradient(135deg,#2aa3d8,#1e88c7)}
+.cc h3{margin:0 0 4px;font-size:18px}
+.cc .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.cc .num{display:block;font-weight:700;font-size:17px;color:var(--ink);margin:6px 0 2px}
+.cc .btn{margin-top:10px;margin-right:6px}
+[hidden]{display:none!important}
+.leaf-line{text-align:center;color:var(--brand);font-size:20px;letter-spacing:6px;margin:6px 0 0;opacity:.7}
 </style>
 </head>
 <body>
@@ -146,14 +158,37 @@ th{color:var(--muted);font-weight:600}
 
 <section id="order" class="wrap" style="padding-top:0">
   <h2 data-i18n="order_t">Buyurtma berish</h2>
-  <p class="sub">Texnik topshiriqni qisqacha yozing — menejerimiz narx va muddatni kelishib oladi.<br>Savollar uchun Telegram: <a href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">@Raximov1xtiyor</a>, <a href="https://t.me/Konkastudor1" target="_blank" rel="noopener">@Konkastudor1</a> · Tel: +998 92 182 50 85, +998 93 912 66 11</p>
-  <div class="row" style="margin-bottom:16px">
-    <a class="btn" href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">Telegram: @Raximov1xtiyor</a>
-    <a class="btn" href="https://t.me/Konkastudor1" target="_blank" rel="noopener">Telegram: @Konkastudor1</a>
-    <a class="btn ghost" href="tel:+998921825085">📞 +998 92 182 50 85</a>
-    <a class="btn ghost" href="tel:+998939126611">📞 +998 93 912 66 11</a>
+  <p class="sub">Buyurtma va savollar bo‘yicha quyidagi Telegram profillarga yozing yoki telefon qiling — menejerimiz narx va muddatni kelishib oladi.</p>
+  <div class="contact-cards">
+    <div class="cc tg">
+      <div class="ic">✈</div>
+      <h3>Telegram</h3>
+      <p class="hint">Savol va buyurtma uchun yozing</p>
+      <a class="btn" href="https://t.me/Raximov1xtiyor" target="_blank" rel="noopener">@Raximov1xtiyor</a>
+    </div>
+    <div class="cc tg">
+      <div class="ic">✈</div>
+      <h3>Telegram</h3>
+      <p class="hint">Savol va buyurtma uchun yozing</p>
+      <a class="btn" href="https://t.me/Konkastudor1" target="_blank" rel="noopener">@Konkastudor1</a>
+    </div>
+    <div class="cc">
+      <div class="ic">☎</div>
+      <h3>Telefon</h3>
+      <p class="hint">Qo‘ng‘iroq qilib bog‘laning</p>
+      <a class="num" href="tel:+998921825085">+998 92 182 50 85</a>
+      <a class="btn ghost" href="tel:+998921825085">📞 Qo‘ng‘iroq</a>
+    </div>
+    <div class="cc">
+      <div class="ic">☎</div>
+      <h3>Telefon</h3>
+      <p class="hint">Qo‘ng‘iroq qilib bog‘laning</p>
+      <a class="num" href="tel:+998939126611">+998 93 912 66 11</a>
+      <a class="btn ghost" href="tel:+998939126611">📞 Qo‘ng‘iroq</a>
+    </div>
   </div>
-  <form id="orderForm" class="form">
+  <p class="leaf-line">🍃 🌿 🍃</p>
+  <form id="orderForm" class="form" hidden>
     <label>
       <span data-i18n="f_service">Xizmat</span>
       <select id="o_service"></select>
