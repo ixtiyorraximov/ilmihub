@@ -111,6 +111,7 @@ th{color:var(--muted);font-weight:600}
 .cc .num{display:block;font-weight:700;font-size:17px;color:var(--ink);margin:6px 0 2px}
 .cc .btn{margin-top:10px;margin-right:6px}
 [hidden]{display:none!important}
+.samples{margin:18px 0 8px}.samples h3{margin:0 0 4px}.samples .hint{color:var(--muted);margin:0 0 12px}.samples img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(47,143,91,.12);margin-bottom:14px}
 .leaf-line{text-align:center;color:var(--brand);font-size:20px;letter-spacing:6px;margin:6px 0 0;opacity:.7}
 </style>
 </head>
@@ -188,6 +189,12 @@ th{color:var(--muted);font-weight:600}
     </div>
   </div>
   <p class="leaf-line">🍃 🌿 🍃</p>
+  <div class="samples">
+    <h3>Bizning mahsulotlardan namunalar</h3>
+    <p class="hint">Android ilovalarimiz (APK) ekran rasmlari</p>
+    <img src="img/android-sample-1.png" alt="ILMIY HUB Android ilova namunasi — ekranlar 1" loading="lazy">
+    <img src="img/android-sample-2.png" alt="ILMIY HUB Android ilova namunasi — ekranlar 2" loading="lazy">
+  </div>
   <form id="orderForm" class="form" hidden>
     <label>
       <span data-i18n="f_service">Xizmat</span>
@@ -438,7 +445,7 @@ const SEED = {
     {id:'s3',cat:'c4',title:{uz:'Interaktiv xarita',ru:'Интерактивная карта',en:'Interactive map'},desc:{uz:'Veb-xarita, mavzuli qatlamlar va ma’lumotlar bilan ishlash.',ru:'Веб-карта с тематическими слоями и данными.',en:'Web map with thematic layers and data.'},price:400000,ptype:'starting',days:'5-10',active:true},
     {id:'s4',cat:'c3',title:{uz:'Dars ishlanmasi',ru:'План урока',en:'Lesson plan'},desc:{uz:'Zamonaviy dars ssenariysi va texnologik xarita.',ru:'Современный сценарий урока и технологическая карта.',en:'Modern lesson scenario and technology map.'},price:80000,ptype:'fixed',days:'1-3',active:true},
     {id:'s5',cat:'c6',title:{uz:'Ta’limiy veb-sayt',ru:'Образовательный сайт',en:'Educational website'},desc:{uz:'Fan yoki ta’lim loyihasi uchun responsive veb-sayt.',ru:'Адаптивный сайт для учебного проекта.',en:'Responsive website for a subject or education project.'},price:900000,ptype:'starting',days:'10-20',active:true},
-    {id:'s6',cat:'c7',title:{uz:'Test ilovasi (APK)',ru:'Тестовое приложение (APK)',en:'Quiz app (APK)'},desc:{uz:'Android uchun bilim nazorati ilovasi, internet orqali onlayn ishlaydi.',ru:'Android-приложение для тестирования, работает онлайн.',en:'Android quiz app that works online.'},price:1500000,ptype:'starting',days:'14-30',active:true},
+    {id:'s6',cat:'c7',title:{uz:'Android dasturlar yaratish',ru:'Создание Android-приложений',en:'Android app development'},desc:{uz:'Android uchun bilim nazorati ilovasi, internet orqali onlayn ishlaydi.',ru:'Android-приложение для тестирования, работает онлайн.',en:'Android quiz app that works online.'},price:1500000,ptype:'starting',days:'14-30',active:true},
     {id:'s7',cat:'c8',title:{uz:'Statistik tahlil',ru:'Статистический анализ',en:'Statistical analysis'},desc:{uz:'So‘rovnoma natijalarini SPSS, Excel yoki Python bilan tahlil qilish.',ru:'Анализ опросов в SPSS, Excel или Python.',en:'Survey analysis with SPSS, Excel or Python.'},price:200000,ptype:'starting',days:'3-7',active:true},
     {id:'s8',cat:'c5',title:{uz:'Ta’lim animatsiyasi',ru:'Образовательная анимация',en:'Educational animation'},desc:{uz:'Jarayonlarni tushuntiruvchi qisqa 2D animatsiya.',ru:'Короткая 2D-анимация, объясняющая процессы.',en:'Short 2D animation explaining processes.'},price:350000,ptype:'starting',days:'5-10',active:true}
   ],
@@ -487,6 +494,7 @@ function load(){
   if (!d) return JSON.parse(JSON.stringify(SEED));
   ['products','portfolio','freelancers'].forEach(k => { if (!d[k]) d[k] = JSON.parse(JSON.stringify(SEED[k])); });
   (d.services || []).forEach(s => { if (!s.img && ART[s.id]) s.img = ART[s.id]; });
+  (d.services || []).forEach(s => { if (s.id === 's6' && s.title && /Test ilovasi/.test(s.title.uz)) s.title = JSON.parse(JSON.stringify(SEED.services.find(x => x.id === 's6').title)); });
   if (d.settings && d.settings.phone) d.settings.phone = d.settings.phone.split('+998 92 182 50 85').join('+998 92 182 50 85');
   return d;
 }
