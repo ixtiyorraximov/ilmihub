@@ -110,8 +110,8 @@ th{color:var(--muted);font-weight:600}
 .cc .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
 .cc .num{display:block;font-weight:700;font-size:17px;color:var(--ink);margin:6px 0 2px}
 .cc .btn{margin-top:10px;margin-right:6px}
+.samples{margin:18px 0 8px}.samples h3{margin:0 0 4px}.samples .hint{color:var(--muted);margin:0 0 14px}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}.shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 10px 24px rgba(47,143,91,.14);transition:transform .2s}.shots figure:hover{transform:translateY(-4px)}.shots img{display:block;width:100%;height:auto;border-radius:16px}
 [hidden]{display:none!important}
-.samples{margin:18px 0 8px}.samples h3{margin:0 0 4px}.samples .hint{color:var(--muted);margin:0 0 12px}.samples img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(47,143,91,.12);margin-bottom:14px}
 .leaf-line{text-align:center;color:var(--brand);font-size:20px;letter-spacing:6px;margin:6px 0 0;opacity:.7}
 </style>
 </head>
@@ -160,7 +160,18 @@ th{color:var(--muted);font-weight:600}
 <section id="order" class="wrap" style="padding-top:0">
   <h2 data-i18n="order_t">Buyurtma berish</h2>
   <p class="sub">Buyurtma va savollar bo‘yicha quyidagi Telegram profillarga yozing yoki telefon qiling — menejerimiz narx va muddatni kelishib oladi.</p>
-  <div class="contact-cards">
+<div class="samples">
+    <h3>Ish namunalari</h3>
+    <p class="hint">Bizning Android (APK) ilovalarimizdan ekran namunalari</p>
+    <div class="shots">
+      <figure><img src="img/app-01.png" alt="ILMIY HUB Android ilova namunasi 1" loading="lazy"></figure>
+      <figure><img src="img/app-02.png" alt="ILMIY HUB Android ilova namunasi 2" loading="lazy"></figure>
+      <figure><img src="img/app-03.png" alt="ILMIY HUB Android ilova namunasi 3" loading="lazy"></figure>
+      <figure><img src="img/app-04.png" alt="ILMIY HUB Android ilova namunasi 4" loading="lazy"></figure>
+      <figure><img src="img/app-05.png" alt="ILMIY HUB Android ilova namunasi 5" loading="lazy"></figure>
+    </div>
+  </div>
+    <div class="contact-cards">
     <div class="cc tg">
       <div class="ic">✈</div>
       <h3>Telegram</h3>
@@ -189,13 +200,7 @@ th{color:var(--muted);font-weight:600}
     </div>
   </div>
   <p class="leaf-line">🍃 🌿 🍃</p>
-  <div class="samples">
-    <h3>Bizning mahsulotlardan namunalar</h3>
-    <p class="hint">Android ilovalarimiz (APK) ekran rasmlari</p>
-    <img src="img/android-sample-1.png" alt="ILMIY HUB Android ilova namunasi — ekranlar 1" loading="lazy">
-    <img src="img/android-sample-2.png" alt="ILMIY HUB Android ilova namunasi — ekranlar 2" loading="lazy">
-  </div>
-  <form id="orderForm" class="form" hidden>
+    <form id="orderForm" class="form" hidden>
     <label>
       <span data-i18n="f_service">Xizmat</span>
       <select id="o_service"></select>
